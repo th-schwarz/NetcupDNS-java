@@ -1,0 +1,40 @@
+name: Build and Analyse
+
+on:
+  push:
+    branches:
+      - develop
+      - 'feature/**'
+  pull_request:
+    types: [ opened, synchronize, reopened ]
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+
+  build-and-analyse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+
+      - name: Setup Java and Maven
+        uses: ./.gitea/actions/setup-java-maven
+
+      - name: Build and test
+        id: build
+        env:
+          # required by the live test (NcClientIntegrationTest), it is skipped if not set
+          NETCUP_API_KEY: ${{ secrets.NETCUP_API_KEY }}
+        run: mvn -B clean verify
+
+      - name: Publish Test Report
+        uses: ./.gitea/actions/publish-report
+        if: ${{ always() }}
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          build-outcome: ${{ steps.build.outcome }}
