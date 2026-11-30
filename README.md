@@ -1,5 +1,11 @@
 # NetcupDNS-java
 
+[![Build and Analyse](https://git.mein-gateway.de/thischwa/NetcupDNS-java/actions/workflows/build-and-analyse.yml/badge.svg?branch=develop)](https://git.mein-gateway.de/thischwa/NetcupDNS-java/actions?workflow=build-and-analyse.yml)
+
+[![release](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fgit.mein-gateway.de%2Fapi%2Fpackages%2Fthischwa%2Fmaven%2Fcodes%2Fthischwa%2Fnetcupdns%2Fmaven-metadata.xml&label=release)](https://git.mein-gateway.de/thischwa/-/packages/maven/codes.thischwa:netcupdns/)
+
+[Test report](reports/test.md)
+
 ## Preface
 
 This project provides a java client for minimalistic access to the [netcup REST API](https://www.netcup.com/en/helpcenter/documentation/netcup-api)
@@ -17,10 +23,6 @@ This guide comes without any warranty. Use at your own risk. The author is not r
 ## Get It
 
 Java 17 or higher is required.
-
-[![Build and Analyse](https://git.mein-gateway.de/thischwa/NetcupDNS-java/actions/workflows/build-and-analyse.yml/badge.svg?branch=develop)](https://git.mein-gateway.de/thischwa/NetcupDNS-java/actions?workflow=build-and-analyse.yml)
-
-[Test report](reports/test.md)
 
 ## Changelog
 
