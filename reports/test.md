@@ -1,23 +1,23 @@
 # Test Report
 
-_Generated on 2026-11-30 14:29:42 UTC_
+_Generated on 2026-11-30 14:38:30 UTC_
 
-**❌ Some tests failed**
+**✅ All tests passed**
 
-Build outcome: **failure**
+Build outcome: **success**
 
 ## Test Results
 
 | | Tests | Passed | Failed | Skipped |
 |---|---|---|---|---|
-| **Total** | 48 | 47 | 1 | 0 |
+| **Total** | 48 | 48 | 0 | 0 |
 
 ### Details
 
 | Status | Suite | Tests | Passed | Failed | Skipped |
 |---|---|---|---|---|---|
 | ✅ | codes.thischwa.netcup.NcBasicHttpClientTest | 5 | 5 | 0 | 0 |
-| ❌ | codes.thischwa.netcup.NcClientIntegrationTest | 1 | 0 | 1 | 0 |
+| ✅ | codes.thischwa.netcup.NcClientIntegrationTest | 1 | 1 | 0 | 0 |
 | ✅ | codes.thischwa.netcup.NcDnsClientBuilderTest | 5 | 5 | 0 | 0 |
 | ✅ | codes.thischwa.netcup.NcDnsClientMockTest | 13 | 13 | 0 | 0 |
 | ✅ | codes.thischwa.netcup.NcRequestTest | 3 | 3 | 0 | 0 |
@@ -30,4 +30,10 @@ Build outcome: **failure**
 | ✅ | codes.thischwa.netcup.model.RecordInputTest | 4 | 4 | 0 | 0 |
 | ✅ | codes.thischwa.netcup.model.RecordTypeTest | 1 | 1 | 0 | 0 |
 
-_No JaCoCo report found._
+## Coverage
+
+| Package | Line Coverage | Branch Coverage |
+|---|---|---|
+| codes.thischwa.netcup | 88% (411/467) | 75% (189/252) |
+| codes.thischwa.netcup.fluent | 100% (23/23) | 100% (4/4) |
+| codes.thischwa.netcup.model | 96% (92/96) | 84% (52/62) |
