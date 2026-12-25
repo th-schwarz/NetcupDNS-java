@@ -4,7 +4,7 @@
 
     <groupId>codes.thischwa</groupId>
     <artifactId>netcupdns</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>NetcupDNS-java</name>
     <packaging>jar</packaging>
     <inceptionYear>2026</inceptionYear>
@@ -34,7 +34,7 @@
         <developerConnection>scm:git:https://git.mein-gateway.de/thischwa/NetcupDNS-java.git</developerConnection>
         <connection>scm:git:https://git.mein-gateway.de/thischwa/NetcupDNS-java.git</connection>
         <url>https://git.mein-gateway.de/thischwa/NetcupDNS-java</url>
-        <tag>HEAD</tag>
+        <tag>v1.0.0</tag>
     </scm>
 
     <distributionManagement>
@@ -230,12 +230,10 @@
                         </goals>
                         <configuration>
                             <target>
-                                <taskdef name="delombok" classname="lombok.delombok.ant.Tasks$Delombok"
-                                         classpathref="maven.plugin.classpath"/>
-                                <mkdir dir="${project.build.directory}/delombok"/>
-                                <delombok from="${project.basedir}/src/main/java"
-                                          to="${project.build.directory}/delombok" encoding="UTF-8">
-                                    <classpath refid="maven.compile.classpath"/>
+                                <taskdef name="delombok" classname="lombok.delombok.ant.Tasks$Delombok" classpathref="maven.plugin.classpath" />
+                                <mkdir dir="${project.build.directory}/delombok" />
+                                <delombok from="${project.basedir}/src/main/java" to="${project.build.directory}/delombok" encoding="UTF-8">
+                                    <classpath refid="maven.compile.classpath" />
                                 </delombok>
                             </target>
                         </configuration>
