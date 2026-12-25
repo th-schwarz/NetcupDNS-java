@@ -4,7 +4,7 @@
 
     <groupId>codes.thischwa</groupId>
     <artifactId>netcupdns</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1-SNAPSHOT</version>
     <name>NetcupDNS-java</name>
     <packaging>jar</packaging>
     <inceptionYear>2026</inceptionYear>
@@ -34,7 +34,7 @@
         <developerConnection>scm:git:https://git.mein-gateway.de/thischwa/NetcupDNS-java.git</developerConnection>
         <connection>scm:git:https://git.mein-gateway.de/thischwa/NetcupDNS-java.git</connection>
         <url>https://git.mein-gateway.de/thischwa/NetcupDNS-java</url>
-        <tag>v1.0.0</tag>
+        <tag>HEAD</tag>
     </scm>
 
     <distributionManagement>
