@@ -1,6 +1,6 @@
 # Test Report
 
-_Generated on 2026-12-28 16:14:51 UTC_
+_Generated on 2026-12-28 16:33:20 UTC_
 
 **✅ All tests passed**
 
@@ -34,6 +34,6 @@ Build outcome: **success**
 
 | Package | Line Coverage | Branch Coverage |
 |---|---|---|
-| codes.thischwa.netcup | 88% (392/446) | 76% (173/228) |
+| codes.thischwa.netcup | 88% (391/445) | 76% (173/228) |
 | codes.thischwa.netcup.fluent | 100% (23/23) | 100% (4/4) |
 | codes.thischwa.netcup.model | 96% (92/96) | 84% (52/62) |
