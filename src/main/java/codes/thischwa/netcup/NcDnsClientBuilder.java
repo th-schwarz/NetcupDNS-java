@@ -2,8 +2,7 @@ package codes.thischwa.netcup;
 
 import java.net.URI;
 import java.time.Duration;
-import java.util.Locale;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Builder for {@link NcDnsClient}.

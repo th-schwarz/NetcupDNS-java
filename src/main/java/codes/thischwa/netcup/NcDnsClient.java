@@ -40,7 +40,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.hc.core5.http.HttpStatus;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * NcDnsClient is a client to interact with the netcup CloudDNS via the netcup REST API (v1). It
@@ -269,7 +269,7 @@ public class NcDnsClient extends NcBasicHttpClient {
       throw e;
     } catch (NetcupApiException e) {
       if (e.getStatusCode() != HttpStatus.SC_BAD_REQUEST
-          && e.getStatusCode() != HttpStatus.SC_UNPROCESSABLE_ENTITY) {
+          && e.getStatusCode() != HttpStatus.SC_UNPROCESSABLE_CONTENT) {
         throw e;
       }
       log.debug("Sorting of revisions isn't supported ({}), fetching all revisions.", e.getMessage());
@@ -332,7 +332,7 @@ public class NcDnsClient extends NcBasicHttpClient {
    *                                  cannot be converted to Punycode
    */
   public List<RecordEntity> recordListBySubdomain(ZoneEntity zone, String subdomain,
-                                                  @Nullable RecordType... types)
+                                                  RecordType @Nullable ... types)
       throws NetcupApiException {
     String relativeName = buildRelativeName(zone, subdomain);
     return filterRecords(relativeName, types, currentRecords(zone));
@@ -347,7 +347,7 @@ public class NcDnsClient extends NcBasicHttpClient {
    * @return A list of {@code RecordEntity} objects representing the DNS records for the specified zone.
    * @throws NetcupApiException      if an error occurs while interacting with the netcup API
    */
-  public List<RecordEntity> recordListByType(ZoneEntity zone, @Nullable RecordType... types)
+  public List<RecordEntity> recordListByType(ZoneEntity zone, RecordType @Nullable ... types)
       throws NetcupApiException {
     return filterRecords(null, types, currentRecords(zone));
   }
@@ -707,14 +707,13 @@ public class NcDnsClient extends NcBasicHttpClient {
   }
 
   private List<RecordEntity> filterRecords(@Nullable String relativeName,
-                                           @Nullable RecordType[] types, List<RecordEntity> recs) {
+                                           RecordType @Nullable [] types, List<RecordEntity> recs) {
     Set<String> allowedTypes = types == null ? Set.of() : Arrays.stream(types).filter(Objects::nonNull)
         .map(RecordType::getType).collect(Collectors.toSet());
-    List<RecordEntity> filtered = recs.stream()
+    return recs.stream()
         .filter(rec -> relativeName == null || relativeName.equalsIgnoreCase(rec.getName()))
         .filter(rec -> allowedTypes.isEmpty() || allowedTypes.contains(rec.getType()))
         .collect(Collectors.toCollection(ArrayList::new));
-    return filtered;
   }
 
   /**

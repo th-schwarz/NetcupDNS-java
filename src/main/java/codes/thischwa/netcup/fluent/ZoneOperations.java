@@ -4,7 +4,7 @@ import codes.thischwa.netcup.NetcupApiException;
 import codes.thischwa.netcup.model.RecordEntity;
 import codes.thischwa.netcup.model.RecordType;
 import java.util.List;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Fluent interface for zone-level operations.
@@ -34,7 +34,7 @@ public interface ZoneOperations {
    * @return a RecordOperations instance for chaining record-specific operations
    * @throws NetcupApiException if the zone cannot be found or accessed
    */
-  RecordOperations getRecord(String subdomain, @Nullable RecordType... types) throws NetcupApiException;
+  RecordOperations getRecord(String subdomain, RecordType @Nullable ... types) throws NetcupApiException;
 
   /**
    * Lists all DNS records within the zone, optionally filtered by types.
@@ -43,5 +43,5 @@ public interface ZoneOperations {
    * @return a list of RecordEntity objects matching the criteria
    * @throws NetcupApiException if an error occurs while retrieving records
    */
-  List<RecordEntity> list(@Nullable RecordType... types) throws NetcupApiException;
+  List<RecordEntity> list(RecordType @Nullable ... types) throws NetcupApiException;
 }

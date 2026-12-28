@@ -28,6 +28,7 @@
         <mockito.version>5.25.0</mockito.version>
         <logback.version>1.6.10</logback.version>
         <objenesis.version>3.6</objenesis.version>
+        <jspecify.version>1.0.1</jspecify.version>
     </properties>
 
     <scm>
@@ -84,9 +85,9 @@
             <version>${jackson.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.jetbrains</groupId>
-            <artifactId>annotations</artifactId>
-            <version>26.1.0</version>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+            <version>${jspecify.version}</version>
         </dependency>
 
         <dependency>

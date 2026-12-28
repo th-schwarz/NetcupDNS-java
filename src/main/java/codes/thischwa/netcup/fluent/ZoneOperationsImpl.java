@@ -6,7 +6,7 @@ import codes.thischwa.netcup.model.RecordEntity;
 import codes.thischwa.netcup.model.RecordType;
 import codes.thischwa.netcup.model.ZoneEntity;
 import java.util.List;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Implementation of ZoneOperations for fluent API access to zone-level operations.
@@ -33,12 +33,12 @@ public class ZoneOperationsImpl implements ZoneOperations {
   }
 
   @Override
-  public RecordOperations getRecord(String subdomain, @Nullable RecordType... types) throws NetcupApiException {
+  public RecordOperations getRecord(String subdomain, RecordType @Nullable ... types) throws NetcupApiException {
     return new RecordOperationsImpl(client, zone, subdomain, types);
   }
 
   @Override
-  public List<RecordEntity> list(@Nullable RecordType... types) throws NetcupApiException {
+  public List<RecordEntity> list(RecordType @Nullable ... types) throws NetcupApiException {
     return client.recordListByType(zone, types);
   }
 }

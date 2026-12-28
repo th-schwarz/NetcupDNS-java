@@ -6,7 +6,7 @@ import codes.thischwa.netcup.model.RecordEntity;
 import codes.thischwa.netcup.model.RecordType;
 import codes.thischwa.netcup.model.ZoneEntity;
 import java.util.List;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Implementation of RecordOperations for fluent API access to record-level operations.
@@ -26,7 +26,8 @@ public class RecordOperationsImpl implements RecordOperations {
    * @param subdomain the subdomain relative to the zone, or "@" for the zone apex
    * @param types     optional array of RecordType to filter by
    */
-  public RecordOperationsImpl(NcDnsClient client, ZoneEntity zone, String subdomain, @Nullable RecordType[] types) {
+  public RecordOperationsImpl(NcDnsClient client, ZoneEntity zone, String subdomain,
+                              RecordType @Nullable [] types) {
     this.client = client;
     this.zone = zone;
     this.subdomain = subdomain;
