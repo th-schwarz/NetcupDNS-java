@@ -4,6 +4,8 @@
 
 [![release](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fgit.mein-gateway.de%2Fapi%2Fpackages%2Fthischwa%2Fmaven%2Fcodes%2Fthischwa%2Fnetcupdns%2Fmaven-metadata.xml&label=release)](https://git.mein-gateway.de/thischwa/-/packages/maven/codes.thischwa:netcupdns/)
 
+![javadoc](https://img.shields.io/badge/javadoc%40JdVS-1.0.0-green)
+
 [Test report](reports/test.md)
 
 ## Preface
